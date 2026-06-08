@@ -1,0 +1,40 @@
+{
+  "masscan_path": "masscan",
+  "nmap_path": "nmap",
+  "targets": [
+    "127.0.0.1"
+  ],
+  "ports": "8080",
+  "rate": 100,
+  "workers": 2,
+  "output_dir": "data",
+  "history_file": "data/state.json",
+  "report_file": "data/latest-report.json",
+  "scan_timeout_seconds": 600,
+  "service_probe_timeout_seconds": 2,
+  "validate_with_nmap": true,
+  "nmap_extra_args": [
+    "-sV",
+    "-Pn"
+  ],
+  "allow_public_targets": false,
+  "notification": {
+    "telegram": {
+      "enabled": false,
+      "bot_token": "",
+      "chat_id": ""
+    },
+    "email": {
+      "enabled": false,
+      "smtp_host": "smtp.example.com",
+      "smtp_port": 587,
+      "username": "",
+      "password": "",
+      "from": "scanner@example.com",
+      "to": [
+        "owner@example.com"
+      ],
+      "use_tls": true
+    }
+  }
+}

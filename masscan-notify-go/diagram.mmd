@@ -1,0 +1,12 @@
+flowchart TD
+    A[Config JSON] --> B[Load config]
+    B --> C[Validate scope]
+    C --> D[Run Masscan in parallel]
+    D --> E[Parse JSON output]
+    E --> F[Banner probe / service guess]
+    F --> G[Compare with history]
+    G --> H{New finding?}
+    H -- yes --> I[Send Telegram / Email]
+    H -- no --> J[Update last seen]
+    I --> K[Save history + report]
+    J --> K
